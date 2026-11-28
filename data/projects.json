@@ -1,1 +1,27 @@
-[]
+[
+  {
+    "title": "Test 01",
+    "label": "",
+    "students": "Jane, John, Joe, and Bob",
+    "team": "Fridge Friends",
+    "department": "Design",
+    "semester": "Spring 2026",
+    "type": "Research",
+    "partner": "Swansons Food",
+    "advisor": "Mr. Billy",
+    "summary": "[CAPTest01.txt](https://github.com/user-attachments/files/35559695/CAPTest01.txt)",
+    "overview": "This project involved designing and developing a database-driven application for Swan’s Food, a company that manages food inventory and distribution. The system combines an AWS-hosted database with a Python-based frontend, allowing food managers to view inventory levels, update product information, and track stock availability through an intuitive user interface.",
+    "purpose": "The primary goal of this project was to create a centralized system that simplifies food inventory management and reduces the need for manual record keeping. By storing data in a cloud-based database and providing an easy-to-use interface, the application helps managers access accurate information quickly and make informed operational decisions.",
+    "process": "The project began with designing a relational database structure to store inventory, supplier, and product information. After deploying the database on AWS, a Python frontend was developed to connect users with the data through interactive forms and dashboards. Features such as inventory updates, product searches, and stock reports were implemented and tested to ensure reliability and usability.",
+    "outcomes": "This project provided valuable experience working with cloud technologies, database design, and frontend development. One of the biggest challenges was establishing secure communication between the Python application and the AWS-hosted database while maintaining good performance. Overall, the project strengthened our understanding of full-stack development concepts and demonstrated how technology can improve business operations through efficient data management.",
+    "image": "images/projects/2-65a9cffbe7.png",
+    "cover_style": "",
+    "cover_text": "",
+    "cover_size": "",
+    "more_images": "images/projects/2-4afc12b0ea.png|images/projects/2-e062b08b6d.png|images/projects/2-04f888d4e9.png|images/projects/2-4d5be5cdd6.png",
+    "report": "https://1drv.ms/b/c/6b15c110c0850ece/IQC-sxqpGdd1SYigYnIvaaLZAefNnji8zlg1IpW8wBJMruo?e=56Zoa5",
+    "presentation": "https://1drv.ms/p/c/6b15c110c0850ece/IQCrmns0JqswS453NDghiBtbAZhhdP8i9R--RRHUCq0HTBk?e=U3b9OA",
+    "website": "https://giphy.com/explore/smiling-dog",
+    "issue": 2
+  }
+]
