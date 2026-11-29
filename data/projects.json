@@ -1,1 +1,27 @@
-[]
+[
+  {
+    "title": "TESTER",
+    "label": "",
+    "students": "John Mark Daniel,,Lily",
+    "team": "",
+    "department": "Engineering",
+    "semester": "Fall 2026",
+    "type": "Prototype",
+    "partner": "",
+    "advisor": "",
+    "summary": "Our project entails creating a database for Swans food. We used AWS powered by a Python frontend to show off a nice user interface for a food manager. Our project entails creating a database for Swans food. We used AWS powered by a Python frontend to show off a nice user interface for a food manager. Our project entails creating a database for Swans food. We used AWS powered by a Python frontend to show off a nice user interface for a food manager. Our project entails creating a database for Swans food. We used AWS powered by a Python frontend to show off a nice user interface for a food manager. Our project entails creating a database for Swans food. We used AWS powered by a Python frontend to show off a nice user interface for a food manager.Our project entails creating a database for Swans food. We used AWS powered by a Python frontend to show off a nice user interface for a food manager.Our project entails creating a database for Swans food. We used AWS powered by a Python frontend to show off a nice user interface for a food manager.",
+    "overview": "",
+    "purpose": "",
+    "process": "",
+    "outcomes": "",
+    "image": "",
+    "cover_style": "",
+    "cover_text": "",
+    "cover_size": "",
+    "more_images": "",
+    "report": "",
+    "presentation": "",
+    "website": "",
+    "issue": 3
+  }
+]
