@@ -9,7 +9,7 @@
 const DATA_FILES = ["data/projects.json", "data/sample-projects.json"];
 const HOME_COUNT = 12;   // how many projects the home page shows at first
 // The order of the department buttons. Departments not listed here go at the end.
-const DEPARTMENT_ORDER = ["Engineering", "Arts", "Education", "Design"];
+const DEPARTMENT_ORDER = ["Computer & Data Sciences", "Engineering", "Mathematics", "Arts", "Education", "Design"];
 
 /* ---------- Load the project lists ---------- */
 
