@@ -24,7 +24,7 @@ body:
       description: Separate names with a comma.
       placeholder: "Jane Doe, Sam Lee"
     validations:
-      required: true
+      required: false
 
   - type: input
     id: team
@@ -38,7 +38,9 @@ body:
     attributes:
       label: Department
       options:
+        - Computer & Data
         - Engineering
+        - Mathematics
         - Arts
         - Education
         - Design
@@ -60,6 +62,7 @@ body:
     attributes:
       label: Project type
       options:
+        - Signature Work
         - Prototype
         - Research
         - Publication
