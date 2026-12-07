@@ -142,7 +142,8 @@ function art(p, style, { small = false, short = false } = {}) {
 }
 // fixed = use the project's cover_size (gallery cards); otherwise fill the box it's in
 function cover(p, { fixed = false } = {}) {
-  const ratio = p.coverSize || (p.image ? 0 : 0.8);
+  // const ratio = p.coverSize || (p.image ? 0 : 0.8);
+  const ratio = p.coverSize || 0.8;
   const box = el("div", { class: "cover", style: fixed && ratio ? `aspect-ratio: ${ratio}` : null });
   const style = artStyleFor(p);
   const makeArt = () => art(p, style, { short: ratio >= 0.95 });
