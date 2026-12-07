@@ -38,14 +38,58 @@ body:
     attributes:
       label: Department
       options:
-        - Computer & Data
-        - Engineering
-        - Mathematics
-        - Arts
-        - Education
-        - Design
-        - Other
+        - "Actuarial Science"
+        - "Aerospace Studies, Air Force ROTC"
+        - "American Culture and Difference"
+        - "Art History and Visual Culture"
+        - "Artificial Intelligence Leadership"
+        - "Biochemistry"
+        - "Biology"
+        - "Catholic Studies"
+        - "Chemistry"
+        - "Classics"
+        - "Communication Studies"
+        - "Computer & Data Sciences"
+        - "Data Analytics"
+        - "Diversity Leadership"
+        - "Earth, Environment, & Society"
+        - "Economics"
+        - "Emergency and Disaster Management"
+        - "Emerging Media"
+        - "Engineering"
+        - "English"
+        - "Family Studies"
+        - "History"
+        - "International Studies"
+        - "Justice and Society Studies"
+        - "Legal Studies"
+        - "Liberal Arts in Business"
+        - "Mathematics"
+        - "Modern & Classical Languages"
+        - "Music, Film & Creative Enterprise"
+        - "Neuroscience"
+        - "Philosophy"
+        - "Physics"
+        - "Political Science"
+        - "Pre-Health Professions"
+        - "Pre-Law"
+        - "Psychology"
+        - "Science, Medicine, & Society"
+        - "Statistics"
+        - "Theology"
+        - "Women, Gender, & Sexuality Studies"
+        - "Other"
     validations:
+      required: true
+
+  - type: dropdown
+    id: level
+    attributes:
+      label: level
+      options:
+        - "Undergraduate"
+        - "Graduate"
+    validation:
       required: true
 
   - type: input
@@ -126,7 +170,7 @@ body:
     id: image
     attributes:
       label: Cover picture
-      description: Drag one picture into this box. Best shape is 4:5, (for example 1080 x 1350).
+      description: Drag one picture into this box. Best shape is 4:5 (for example 1080 x 1350).
     validations:
       required: false
 

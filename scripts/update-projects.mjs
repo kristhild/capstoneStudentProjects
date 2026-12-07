@@ -30,6 +30,7 @@ const FIELDS = {
   "Student names": "students",
   "Team name": "team",
   "Department": "department",
+  "Level": "level",
   "Semester": "semester",
   "Project type": "type",
   "Faculty advisor": "advisor",
@@ -117,6 +118,7 @@ export function check(a) {
   if (oneLine(a.title).length > 120) problems.push("**Project title** is longer than 120 characters.");
   if (!oneLine(a.students)) problems.push("**Student names** is empty.");
   if (!oneLine(a.department)) problems.push("**Department** is not chosen.");
+  if (!oneLine(a.level)) problems.push("**Level** is not chosen.");
   if (!/^(Spring|Summer|Fall|Winter) \d{4}$/i.test(oneLine(a.semester)))
     problems.push(`**Semester** should look like "Fall 2026" (it says "${oneLine(a.semester) || "nothing"}").`);
   if (!oneLine(a.type)) problems.push("**Project type** is not chosen.");
@@ -190,6 +192,7 @@ async function main() {
       students: oneLine(a.students),
       team: oneLine(a.team),
       department: oneLine(a.department),
+      level: oneLine(a.level),
       semester: oneLine(a.semester).replace(/^\w/, c => c.toUpperCase()),
       type: oneLine(a.type),
       partner: oneLine(a.partner),

@@ -9,7 +9,7 @@
 const DATA_FILES = ["data/projects.json", "data/sample-projects.json"];
 const HOME_COUNT = 12;   // how many projects the home page shows at first
 // The order of the department buttons. Departments not listed here go at the end.
-const DEPARTMENT_ORDER = ["Engineering", "Arts", "Education", "Design"];
+const DEPARTMENT_ORDER = [];
 
 /* ---------- Load the project lists ---------- */
 
@@ -83,7 +83,7 @@ function semesterRank(s) {
 const unique = (list, key) => [...new Set(list.map(p => p[key]).filter(Boolean))];
 function departments(projects) {
   const rank = d => { const i = DEPARTMENT_ORDER.indexOf(d.replace(/^\[(.*)\]$/, "$1")); return i < 0 ? 999 : i; };
-  return unique(projects, "department").sort((a, b) => rank(a) - rank(b));
+  return unique(projects, "department").sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
 }
 
 // Placeholder values are written in [brackets]. These keep them looking like the design:
@@ -231,7 +231,7 @@ function card(p, onOpen) {
     cover(p, { fixed: true }),
     el("p", { class: "card-label", text: p.label || unbracket(p.semester || "") }),
     el("h3", { class: "card-title", text: p.title }),
-    el("p", { class: "card-meta", text: joinMeta([p.department, p.type]) }));
+    el("p", { class: "card-meta", text: joinMeta([p.level, p.department, p.type]) }));
   a.querySelector(".cover").append(el("span", { class: "card-view", "aria-hidden": "true" },
     p.placeholder ? "View placeholder project" : "View project", icon("out")));
   a.addEventListener("click", e => { e.preventDefault(); onOpen(p); });
@@ -259,7 +259,7 @@ function emptyState(container, onClear) {
   reset.addEventListener("click", onClear);
   container.replaceChildren(el("div", { class: "empty" }, el("p", { text: "No projects match your search." }), reset));
 }
-const searchText = p => [p.title, p.students, p.team, p.department, p.type, p.partner, p.advisor, p.summary, p.semester, p.overview].join(" ").toLowerCase();
+const searchText = p => [p.title, p.students, p.team, p.level, p.department, p.type, p.partner, p.advisor, p.summary, p.semester, p.overview].join(" ").toLowerCase();
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 /* ---------- Project popup ---------- */
@@ -302,7 +302,7 @@ function initModal(projects) {
       el("div", { class: "m-body" },
         el("div", { class: "credits" },
           names ? el("strong", { text: names }) : null,
-          el("p", { text: [field("Department", p.department), p.semester].filter(Boolean).join("  /  ") }),
+          el("p", { text: [field("Level", p.level), field("Department", p.department), p.semester].filter(Boolean).join("  /  ") }),
           p.type ? el("p", { text: field("Project type", p.type) }) : null,
           (p.advisor || p.partner) ? el("p", { text: [field("Faculty advisor", p.advisor), field("Community partner", p.partner)].filter(Boolean).join("  /  ") }) : null,
           p.placeholder ? el("small", { text: "All names, credits, categories and dates are editable placeholders." }) : null),
