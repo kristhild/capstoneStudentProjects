@@ -85,12 +85,13 @@ body:
   - type: dropdown
     id: level
     attributes:
-      label: level
+      label: Level
       options:
         - "Undergraduate"
         - "Graduate"
-    validation:
+    validations:
       required: true
+
 
   - type: input
     id: semester
