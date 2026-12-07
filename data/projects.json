@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "title": "UST Sustainability Game Gallery",
+    "label": "",
+    "students": "Erica Ganske, Parnian Semsar, and Kristina Hildebrant",
+    "team": "Gallery Gals",
+    "department": "Computer & Data Sciences",
+    "level": "Undergraduate",
+    "semester": "Fall 2026",
+    "type": "Signature Work",
+    "partner": "University of St. Thomas Office of Sustainability (OSI)",
+    "advisor": "Professor Jiménez",
+    "summary": "A web-based gallery showcasing sustainability-focused games created by University of St. Thomas CISC students. Developed in partnership with the Office of Sustainability, the gallery provides a centralized, searchable space where visitors can explore student-created games, learn about their development, and engage with sustainability topics.",
+    "overview": "The UST Sustainability Game Gallery is a web-based platform developed in collaboration with the University of St. Thomas Office of Sustainability (OSI). The gallery brings together sustainability-focused games created by UST students into one centralized location, making it easier for students, faculty, and visitors to discover and interact with these projects.\n\nGames are organized into sustainability-related categories, allowing visitors to explore projects based on topics of interest. Each game has its own page featuring information about the project and an opportunity to play or learn more about it.\n\nThe gallery also provides a streamlined process for managing and adding new games, allowing OSI to continue expanding the collection beyond the completion of the capstone project.",
+    "purpose": "The goal of this project was to create an accessible and engaging way to showcase student-created games while promoting awareness of sustainability initiatives and topics across campus.\n\nPreviously, there was a need for a more centralized way to organize and share these games. Our team worked with OSI to develop a platform that not only makes existing games easier to discover but also supports the continued addition of new projects.\n\nBy bringing these games together, the gallery provides students with an opportunity to share their work and gives visitors an interactive way to engage with sustainability topics.",
+    "process": "Our team worked closely with the Office of Sustainability to understand their goals for the gallery and establish the functionality needed to support both visitors and administrators.\n\nWe developed the gallery using HTML, CSS, and JavaScript, with GitHub Pages for hosting. The site includes a searchable and filterable collection of games, organized into eight sustainability-related categories. Visitors can browse projects, filter by semester or topic, view individual game information, and access the games themselves.\n\nA key part of development was creating a manageable process for adding and removing projects. Rather than requiring someone to edit the website's code, we designed an administrative workflow that allows OSI to manage the collection through a structured submission process and supporting data file.\n\nThroughout development, we refined the site's organization, filtering functionality, project displays, and administrative workflow to make the gallery both easy to navigate and practical to maintain.",
+    "outcomes": "The final result is a functional, publicly accessible Game Gallery that provides a centralized space for showcasing sustainability-focused games created by UST students.\n\nIn addition to creating the public-facing website, our team developed a process that allows OSI to manage and expand the collection without needing to make changes directly to the website's code. This was an important consideration in ensuring the gallery could continue to be used and maintained after our capstone project concludes.\n\nThrough this project, we gained experience translating a community partner's needs into a functional web application while considering both the user experience and long-term maintainability of the platform.\n\nOne of our biggest takeaways was the importance of designing not just for the people using a website, but also for the people responsible for maintaining it.",
+    "image": "images/projects/13-a56aba8ed1.jpg",
+    "cover_style": "",
+    "cover_text": "",
+    "cover_size": "",
+    "more_images": "images/projects/13-34c3a446ea.jpg|images/projects/13-b42f693432.jpg",
+    "report": "",
+    "presentation": "",
+    "website": "https://ericaganske.github.io/capstoneGameGallery/index.html",
+    "issue": 13
+  }
+]
