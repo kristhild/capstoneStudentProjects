@@ -193,7 +193,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--deep); le
 .search-lg { height: 48px; }
 .filters { margin-top: 24px; padding: 24px 24px 24px; background: var(--cream); border-radius: 10px; }
 .filters-title { margin: 0 0 22px; font-size: 15px; font-weight: 700; }
-.filters-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.filters-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .field { display: grid; gap: 6px; align-content: start; }
 .field-label { font-size: 13px; font-weight: 700; }
 .filters .menu { position: static; margin-top: 20px; box-shadow: none; }
@@ -319,3 +319,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--deep); le
   .footer-links { gap: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* Long lists (all departments) scroll inside the menu */
+.menu { max-height: 340px; overflow-y: auto; }

@@ -11,6 +11,23 @@ const HOME_COUNT = 12;   // how many projects the home page shows at first
 // The order of the department buttons. Departments not listed here go at the end.
 const DEPARTMENT_ORDER = [];
 
+// Same lists as the GitHub form (.github/ISSUE_TEMPLATE/add-project.yml).
+// If you change the form, change these too.
+const DEPARTMENTS = [
+  "Actuarial Science", "Aerospace Studies, Air Force ROTC", "American Culture and Difference",
+  "Art History and Visual Culture", "Artificial Intelligence Leadership", "Biochemistry", "Biology",
+  "Catholic Studies", "Chemistry", "Classics", "Communication Studies", "Computer & Data Sciences",
+  "Data Analytics", "Diversity Leadership", "Earth, Environment, & Society", "Economics",
+  "Emergency and Disaster Management", "Emerging Media", "Engineering", "English", "Family Studies",
+  "History", "International Studies", "Justice and Society Studies", "Legal Studies",
+  "Liberal Arts in Business", "Mathematics", "Modern & Classical Languages",
+  "Music, Film & Creative Enterprise", "Neuroscience", "Philosophy", "Physics", "Political Science",
+  "Pre-Health Professions", "Pre-Law", "Psychology", "Science, Medicine, & Society", "Statistics",
+  "Theology", "Women, Gender, & Sexuality Studies", "Other",
+];
+const LEVELS = ["Undergraduate", "Graduate"];
+const TYPES = ["Signature Work", "Prototype", "Research", "Publication", "Creative work", "Other"];
+
 /* ---------- Load the project lists ---------- */
 
 function slugify(text) {
@@ -84,6 +101,13 @@ const unique = (list, key) => [...new Set(list.map(p => p[key]).filter(Boolean))
 function departments(projects) {
   const rank = d => { const i = DEPARTMENT_ORDER.indexOf(d.replace(/^\[(.*)\]$/, "$1")); return i < 0 ? 999 : i; };
   return unique(projects, "department").sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+}
+// The full list from the form, plus any other value a project uses (e.g. older projects).
+// "Other" always stays last.
+function fullList(list, projects, key) {
+  const extra = unique(projects, key).filter(v => !list.includes(v)).sort((a, b) => a.localeCompare(b));
+  const main = list.filter(v => v !== "Other");
+  return [...main, ...extra, ...(list.includes("Other") ? ["Other"] : [])];
 }
 
 // Placeholder values are written in [brackets]. These keep them looking like the design:
@@ -208,7 +232,7 @@ function initDeptMenu(projects) {
   const toggle = document.querySelector(".dept-toggle");
   const list = document.querySelector(".dept-list");
   if (!toggle || !list) return;
-  const depts = departments(projects);
+  const depts = fullList(DEPARTMENTS, projects, "department");
   list.replaceChildren(
     el("li", {}, el("a", { href: "search.html", text: "All departments" })),
     ...depts.map(d => el("li", {}, el("a", { href: "search.html?dept=" + encodeURIComponent(d), text: d }))));
@@ -400,15 +424,16 @@ function initSearch(projects, openProject) {
   const params = new URLSearchParams(location.search);
   const pick = (key, allowed) => (allowed.includes(params.get(key)) ? params.get(key) : "");
 
-  const depts = departments(projects);
+  const depts = fullList(DEPARTMENTS, projects, "department");
+  const levels = fullList(LEVELS, projects, "level");
   const sems = unique(projects, "semester").sort((a, b) => semesterRank(b) - semesterRank(a));
-  const types = unique(projects, "type");
+  const types = fullList(TYPES, projects, "type");
   const partners = [{ value: "", label: "Any" }, { value: "yes", label: "[With a partner]" }, { value: "no", label: "[Without a partner]" }];
   if (!projects.some(p => p.placeholder)) partners.forEach(o => (o.label = unbracket(o.label)));
 
   const state = {
     q: params.get("q") || "",
-    dept: pick("dept", depts), sem: pick("sem", sems), type: pick("type", types),
+    dept: pick("dept", depts), level: pick("level", levels), sem: pick("sem", sems), type: pick("type", types),
     partner: pick("partner", ["yes", "no"]), sort: pick("sort", ["old", "az"]) || "new",
   };
   search.value = state.q;
@@ -416,6 +441,7 @@ function initSearch(projects, openProject) {
   const opts = (all, list) => [{ value: "", label: all }, ...list.map(v => ({ value: v, label: v }))];
   const dd = {
     dept: dropdown($("f-dept"), opts("All departments", depts), state.dept, v => update("dept", v), { inline: true }),
+    level: dropdown($("f-level"), opts("All levels", levels), state.level, v => update("level", v), { inline: true }),
     sem: dropdown($("f-sem"), opts("All semesters", sems), state.sem, v => update("sem", v), { inline: true }),
     type: dropdown($("f-type"), opts("All types", types), state.type, v => update("type", v), { inline: true }),
     partner: dropdown($("f-partner"), partners, state.partner, v => update("partner", v), { inline: true }),
@@ -440,6 +466,7 @@ function initSearch(projects, openProject) {
     };
     if (state.q) add("“" + state.q + "”", "q");
     if (state.dept) add(state.dept, "dept");
+    if (state.level) add(state.level, "level");
     if (state.sem) add(state.sem, "sem");
     if (state.type) add(state.type, "type");
     if (state.partner) add(partners.find(o => o.value === state.partner).label, "partner");
@@ -459,6 +486,7 @@ function initSearch(projects, openProject) {
     const list = sortProjects(projects.filter(p =>
       (!q || searchText(p).includes(q)) &&
       (!state.dept || p.department === state.dept) &&
+      (!state.level || p.level === state.level) &&
       (!state.sem || p.semester === state.sem) &&
       (!state.type || p.type === state.type) &&
       (!state.partner || (state.partner === "yes") === Boolean(p.partner))), state.sort);
@@ -472,7 +500,7 @@ function initSearch(projects, openProject) {
 
     const next = new URLSearchParams();
     if (state.q) next.set("q", state.q);
-    ["dept", "sem", "type", "partner"].forEach(k => state[k] && next.set(k, state[k]));
+    ["dept", "level", "sem", "type", "partner"].forEach(k => state[k] && next.set(k, state[k]));
     if (state.sort !== "new") next.set("sort", state.sort);
     if (!filters.hidden) next.set("filters", "open");
     const pid = new URLSearchParams(location.search).get("project");
@@ -485,7 +513,7 @@ function initSearch(projects, openProject) {
 
   function clearAll() {
     search.value = "";
-    ["dept", "sem", "type", "partner"].forEach(k => { state[k] = ""; dd[k].set(""); });
+    ["dept", "level", "sem", "type", "partner"].forEach(k => { state[k] = ""; dd[k].set(""); });
     render(); search.focus();
   }
 
